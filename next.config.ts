@@ -38,7 +38,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Content-Security-Policy",
-            value: `default-src 'self'; img-src 'self' data: https://image.tmdb.org https://streamed.pk; frame-src https://player.videasy.to https://embed.st; ${scripts}; style-src 'self' 'unsafe-inline'; connect-src 'self'; font-src 'self' data:;`
+            value: `default-src 'self'; img-src 'self' data: https://image.tmdb.org https://streamed.pk; frame-src https://vidfast.vc https://embed.st; ${scripts}; style-src 'self' 'unsafe-inline'; connect-src 'self'; font-src 'self' data:;`
           }
         ]
       }

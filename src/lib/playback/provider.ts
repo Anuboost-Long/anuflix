@@ -1,1 +1,1 @@
-export { videasyProvider as playbackProvider } from "@/lib/playback/providers/videasy";
+export { vidfastProvider as playbackProvider } from "@/lib/playback/providers/vidfast";

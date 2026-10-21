@@ -22,6 +22,7 @@ export function Brand() {
 				alt=""
 				width={48}
 				height={48}
+				loading="eager"
 				unoptimized
 				className="size-12 object-contain drop-shadow-[0_0_8px_rgba(34,211,238,.4)]"
 			/>

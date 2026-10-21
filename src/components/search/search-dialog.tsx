@@ -1,6 +1,5 @@
 "use client";
 
-import { handleServeSearchMedia } from "@/api/services/search/serve-action";
 import { MediaCard } from "@/components/media/media-card";
 import { Icon } from "@/components/shared/icon";
 import { translation } from "@/constants/translation";
@@ -85,7 +84,9 @@ export function SearchDialog({ open, onClose }: Readonly<{ open: boolean; onClos
 		const timeout = window.setTimeout(async () => {
 			setState("loading");
 			try {
-				const result = await handleServeSearchMedia(trimmed);
+				const response = await fetch(`/api/search?q=${encodeURIComponent(trimmed)}`);
+				if (!response.ok) throw new Error("Search request failed.");
+				const result = (await response.json()) as MediaItem[];
 				if (cancelled || request !== searchRequest.current) return;
 				setResults(result);
 				setState("ready");

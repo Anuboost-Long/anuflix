@@ -28,7 +28,14 @@ export function AppShell({ children }: Readonly<{ children: ReactNode }>) {
   }, [pathname]);
 
   if (pathname.startsWith("/watch/")) {
-    return <main className={clsx("min-h-dvh bg-player")}>{children}</main>;
+    return (
+      <div className={clsx("min-h-screen bg-player text-text-primary")}>
+        <Header />
+        <main>{children}</main>
+        <Footer />
+        <MobileNav />
+      </div>
+    );
   }
 
   return (
