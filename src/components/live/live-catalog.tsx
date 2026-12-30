@@ -1,20 +1,21 @@
-"use client";
+'use client';
 
-import { handleServeGetLiveMatches } from "@/api/services/live/serve-action";
-import { LiveMatchCard } from "@/components/live/live-match-card";
-import { Icon } from "@/components/shared/icon";
-import { translation } from "@/constants/translation";
-import type { LiveMatch, LiveSport } from "@/lib/live/types";
-import clsx from "clsx";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
+import clsx from 'clsx';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import { handleServeGetLiveMatches } from '@/api/services/live/serve-action';
+import { LiveMatchCard } from '@/components/live/live-match-card';
+import { Icon } from '@/components/shared/icon';
+import { translation } from '@/constants/translation';
+import type { LiveMatch, LiveSport } from '@/lib/live/types';
 
 export function LiveCatalog({
 	matches,
 	sports,
 	liveIds,
 	total,
-	hasMore,
+	hasMore
 }: Readonly<{
 	matches: LiveMatch[];
 	sports: LiveSport[];
@@ -23,15 +24,15 @@ export function LiveCatalog({
 	hasMore: boolean;
 }>) {
 	const { t } = useTranslation();
-	const [query, setQuery] = useState("");
-	const [sport, setSport] = useState("all");
+	const [query, setQuery] = useState('');
+	const [sport, setSport] = useState('all');
 	const [items, setItems] = useState(matches);
 	const [liveMatchIds, setLiveMatchIds] = useState(liveIds);
 	const [resultTotal, setResultTotal] = useState(total);
 	const [page, setPage] = useState(1);
 	const [more, setMore] = useState(hasMore);
 	const [loading, setLoading] = useState(false);
-	const [error, setError] = useState("");
+	const [error, setError] = useState('');
 	const initialRender = useRef(true);
 	const filterRequest = useRef(0);
 	const live = useMemo(() => new Set(liveMatchIds), [liveMatchIds]);
@@ -41,7 +42,7 @@ export function LiveCatalog({
 			matches.push(match);
 			groups.set(match.category, matches);
 			return groups;
-		}, new Map<string, LiveMatch[]>()),
+		}, new Map<string, LiveMatch[]>())
 	);
 
 	useEffect(() => {
@@ -54,7 +55,7 @@ export function LiveCatalog({
 		let cancelled = false;
 		const timeout = window.setTimeout(async () => {
 			setLoading(true);
-			setError("");
+			setError('');
 
 			try {
 				const result = await handleServeGetLiveMatches({ category: sport, query, page: 1 });
@@ -81,7 +82,7 @@ export function LiveCatalog({
 
 	async function loadMore() {
 		setLoading(true);
-		setError("");
+		setError('');
 
 		try {
 			const nextPage = page + 1;
@@ -103,11 +104,11 @@ export function LiveCatalog({
 				<div className="grid gap-3 lg:grid-cols-[minmax(18rem,23rem)_minmax(0,1fr)] lg:items-center lg:gap-6">
 					<div
 						className={clsx(
-							"flex h-10 min-w-0 items-center gap-2.5 rounded-md",
-							"bg-background-secondary/80",
-							"border border-border",
-							"px-3",
-							"transition-colors focus-within:border-brand-bright focus-within:bg-surface",
+							'flex h-12 min-w-0 items-center gap-2.5 rounded-lg',
+							'bg-background-secondary/80',
+							'border border-border',
+							'px-3',
+							'transition-colors focus-within:border-brand-bright focus-within:bg-surface'
 						)}
 					>
 						<Icon name="search" className="size-4 shrink-0 text-text-muted" />
@@ -119,17 +120,17 @@ export function LiveCatalog({
 							onChange={(event) => setQuery(event.target.value)}
 							placeholder={t(translation.LivePage.SearchPlaceholder)}
 							className={clsx(
-								"h-full min-w-0 flex-1 outline-none [&::-webkit-search-cancel-button]:hidden",
-								"bg-transparent",
-								"text-sm text-text-primary placeholder:text-text-subtle",
+								'h-full min-w-0 flex-1 outline-none [&::-webkit-search-cancel-button]:hidden',
+								'bg-transparent',
+								'text-base text-text-primary placeholder:text-text-muted'
 							)}
 						/>
 						{query ? (
 							<button
 								type="button"
-								onClick={() => setQuery("")}
+								onClick={() => setQuery('')}
 								aria-label={t(translation.LivePage.ClearSearch)}
-								className="grid size-7 shrink-0 place-items-center rounded text-text-muted transition-colors hover:bg-surface-hover hover:text-text-primary"
+								className="grid size-11 shrink-0 place-items-center rounded text-text-muted transition-colors hover:bg-surface-hover hover:text-text-primary"
 							>
 								<Icon name="close" className="size-3.5" />
 							</button>
@@ -137,27 +138,31 @@ export function LiveCatalog({
 					</div>
 					<fieldset className="hide-scrollbar m-0 flex min-w-0 items-center overflow-x-auto border-x-0 border-t-0 border-b border-border p-0">
 						<legend className="sr-only">{t(translation.LivePage.FilterBySport)}</legend>
-						{[{ id: "all", name: t(translation.LivePage.AllSports) }, ...sports].map((item, index) => (
-							<div key={item.id} className="flex shrink-0 items-center">
-								{index === 1 ? <span aria-hidden="true" className="mx-1 h-4 w-px bg-border" /> : null}
-								<button
-									type="button"
-									onClick={() => setSport(item.id)}
-									aria-pressed={sport === item.id}
-									className={clsx(
-										"h-10 shrink-0 whitespace-nowrap px-3",
-										"border-b-2",
-										"text-sm font-medium",
-										"transition-colors",
-										sport === item.id
-											? "border-brand-bright text-text-primary"
-											: "border-transparent text-text-muted hover:text-text-secondary",
-									)}
-								>
-									{item.name}
-								</button>
-							</div>
-						))}
+						{[{ id: 'all', name: t(translation.LivePage.AllSports) }, ...sports].map(
+							(item, index) => (
+								<div key={item.id} className="flex shrink-0 items-center">
+									{index === 1 ? (
+										<span aria-hidden="true" className="mx-1 h-4 w-px bg-border" />
+									) : null}
+									<button
+										type="button"
+										onClick={() => setSport(item.id)}
+										aria-pressed={sport === item.id}
+										className={clsx(
+											'h-11 shrink-0 whitespace-nowrap px-3',
+											'border-b-2 focus-visible:-outline-offset-2',
+											'text-sm font-medium',
+											'transition-colors',
+											sport === item.id
+												? 'border-brand-bright text-text-primary'
+												: 'border-transparent text-text-muted hover:text-text-secondary'
+										)}
+									>
+										{item.name}
+									</button>
+								</div>
+							)
+						)}
 					</fieldset>
 				</div>
 			</div>
@@ -169,7 +174,7 @@ export function LiveCatalog({
 							{t(translation.LivePage.Updated)}
 						</span>
 						<h2 className="mt-1 text-2xl font-bold text-text-primary">
-							{sport === "all"
+							{sport === 'all'
 								? t(translation.LivePage.AllMatches)
 								: sports.find(({ id }) => id === sport)?.name}
 						</h2>
@@ -181,16 +186,25 @@ export function LiveCatalog({
 
 				{items.length ? (
 					<>
-						<div className={clsx("space-y-10 transition-opacity", loading && page === 1 && "opacity-45")}>
+						<div
+							className={clsx(
+								'space-y-10 transition-opacity',
+								loading && page === 1 && 'opacity-70'
+							)}
+						>
 							{groupedItems.map(([category, categoryMatches]) => (
 								<section
 									key={category}
-									aria-labelledby={sport === "all" ? `live-category-${category}` : undefined}
+									aria-labelledby={sport === 'all' ? `live-category-${category}` : undefined}
 								>
-									{sport === "all" ? (
+									{sport === 'all' ? (
 										<div className="mb-4 flex items-baseline justify-between gap-4 border-b border-border pb-3">
-											<h3 id={`live-category-${category}`} className="text-lg font-bold text-text-primary">
-												{sports.find(({ id }) => id === category)?.name ?? category.replaceAll("-", " ")}
+											<h3
+												id={`live-category-${category}`}
+												className="text-lg font-bold text-text-primary"
+											>
+												{sports.find(({ id }) => id === category)?.name ??
+													category.replaceAll('-', ' ')}
 											</h3>
 											<span className="text-xs text-text-muted">
 												{t(translation.LivePage.Shown, { count: categoryMatches.length })}

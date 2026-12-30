@@ -254,6 +254,7 @@
 		"prompt": "Enter at least two characters to find a title."
 	},
 	"DiscoverPage": {
+		"clearFilters": "Clear filters",
 		"eyebrow": "Find your next watch",
 		"title": "Discover",
 		"description": "Shape the catalog by type, genre, year, rating, and the way you want results ordered.",
@@ -329,6 +330,10 @@
 		"versus": "VS",
 		"backToMatches": "Back to all matches",
 		"streamDisclaimer": "Streams are supplied by a third-party provider and may vary by event or region. Choose another source above if playback is unavailable."
+	},
+	"NotFound": {
+		"title": "Page not found",
+		"description": "This page may have moved or the link may be incorrect."
 	},
 	"ErrorPage": {
 		"eyebrow": "Connection interrupted",

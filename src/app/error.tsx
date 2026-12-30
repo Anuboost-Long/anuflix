@@ -1,10 +1,11 @@
-"use client";
+'use client';
 
-import { translation } from "@/constants/translation";
-import { useTranslation } from "react-i18next";
+import { useTranslation } from 'react-i18next';
+
+import { translation } from '@/constants/translation';
 
 export default function ErrorPage({
-	reset,
+	reset
 }: Readonly<{ error: Error & { digest?: string }; reset: () => void }>) {
 	const { t } = useTranslation();
 	return (
@@ -13,8 +14,10 @@ export default function ErrorPage({
 				<span className="text-xs font-semibold tracking-[.18em] text-brand-light uppercase">
 					{t(translation.ErrorPage.Eyebrow)}
 				</span>
-				<h1 className="mt-3 text-4xl font-black text-text-primary">{t(translation.ErrorPage.Title)}</h1>
-				<p className="mt-3 text-text-secondary">{t(translation.ErrorPage.Description)}</p>
+				<h1 className="page-title">{t(translation.ErrorPage.Title)}</h1>
+				<p className="mx-auto mt-4 max-w-md leading-7 text-text-secondary">
+					{t(translation.ErrorPage.Description)}
+				</p>
 				<button
 					type="button"
 					onClick={reset}

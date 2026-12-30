@@ -1,33 +1,37 @@
-"use client";
+'use client';
 
-import { Icon, type IconName } from "@/components/shared/icon";
-import { translation } from "@/constants/translation";
-import clsx from "clsx";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
+import clsx from 'clsx';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import { Icon, type IconName } from '@/components/shared/icon';
+import { liveEnabled } from '@/constants/features';
+import { translation } from '@/constants/translation';
+
+const liveLink: [string, string, IconName] = [translation.Navigation.Live, '/live', 'radio'];
 
 const links: Array<[string, string, IconName]> = [
-	[translation.Navigation.Home, "/", "home"],
-	[translation.Navigation.Live, "/live", "radio"],
+	[translation.Navigation.Home, '/', 'home'],
+	...(liveEnabled ? [liveLink] : [])
 ];
 
 const catalogLinks: Array<[string, string, IconName]> = [
-	[translation.Navigation.Movies, "/movies", "film"],
-	[translation.Navigation.TvShows, "/tv", "tv"],
-	[translation.Navigation.Anime, "/anime", "spark"],
+	[translation.Navigation.Movies, '/movies', 'film'],
+	[translation.Navigation.TvShows, '/tv', 'tv'],
+	[translation.Navigation.Anime, '/anime', 'spark']
 ];
 
 const discoverLink: [string, string, IconName] = [
 	translation.Navigation.Discover,
-	"/discover",
-	"compass",
+	'/discover',
+	'compass'
 ];
 
 const personalLinks: Array<[string, string, IconName]> = [
-	[translation.Navigation.MyList, "/my-list", "bookmark"],
-	[translation.Navigation.Settings, "/settings", "settings"],
+	[translation.Navigation.MyList, '/my-list', 'bookmark'],
+	[translation.Navigation.Settings, '/settings', 'settings']
 ];
 
 export function MobileNav() {
@@ -38,13 +42,13 @@ export function MobileNav() {
 	const exploreButton = useRef<HTMLButtonElement>(null);
 
 	function isActive(href: string) {
-		return href === "/movies"
-			? pathname === href || pathname.startsWith("/movie/")
+		return href === '/movies'
+			? pathname === href || pathname.startsWith('/movie/')
 			: pathname === href || pathname.startsWith(`${href}/`);
 	}
 
 	const exploreActive = [...catalogLinks, discoverLink, ...personalLinks].some(([, href]) =>
-		isActive(href),
+		isActive(href)
 	);
 
 	useEffect(() => {
@@ -55,17 +59,17 @@ export function MobileNav() {
 		}
 
 		function closeExploreWithKeyboard(event: KeyboardEvent) {
-			if (event.key === "Escape") {
+			if (event.key === 'Escape') {
 				setExploreOpen(false);
 				exploreButton.current?.focus();
 			}
 		}
 
-		window.addEventListener("pointerdown", closeExplore);
-		window.addEventListener("keydown", closeExploreWithKeyboard);
+		window.addEventListener('pointerdown', closeExplore);
+		window.addEventListener('keydown', closeExploreWithKeyboard);
 		return () => {
-			window.removeEventListener("pointerdown", closeExplore);
-			window.removeEventListener("keydown", closeExploreWithKeyboard);
+			window.removeEventListener('pointerdown', closeExplore);
+			window.removeEventListener('keydown', closeExploreWithKeyboard);
 		};
 	}, [exploreOpen]);
 
@@ -73,10 +77,13 @@ export function MobileNav() {
 		<nav
 			ref={exploreMenu}
 			className={clsx(
-				"fixed bottom-[max(.75rem,env(safe-area-inset-bottom))] left-1/2 z-40 grid h-18 w-[min(17rem,calc(100%-1.5rem))] -translate-x-1/2 grid-cols-3 rounded-3xl shadow-xl backdrop-blur-xl md:hidden",
-				"bg-background-secondary/95 shadow-black/40",
-				"border border-border-strong",
-				"px-3 py-2",
+				'fixed bottom-[max(.75rem,env(safe-area-inset-bottom))] left-1/2 z-40 grid h-16 -translate-x-1/2 rounded-2xl shadow-xl backdrop-blur-xl md:hidden',
+				'bg-background-secondary/95 shadow-black/40',
+				'border border-border-strong',
+				'px-3 items-center',
+				liveEnabled
+					? 'w-[min(17rem,calc(100%-1.5rem))] grid-cols-3'
+					: 'w-[min(12rem,calc(100%-1.5rem))] grid-cols-2'
 			)}
 			aria-label={t(translation.Navigation.Mobile)}
 		>
@@ -86,18 +93,18 @@ export function MobileNav() {
 					href={href}
 					onClick={() => setExploreOpen(false)}
 					className={clsx(
-						"group relative mx-auto flex size-14 items-start justify-center",
-						"text-text-muted",
-						"transition-[color,transform] duration-200 hover:text-text-primary active:scale-95",
-						pathname === href && "text-brand-light",
+						'group relative mx-auto flex size-14 items-start justify-center',
+						'text-text-muted',
+						'transition-[color,translate,scale] duration-200 hover:text-text-primary motion-safe:active:scale-95',
+						pathname === href && 'text-brand-light!'
 					)}
 				>
-					<span className="grid size-12 place-items-center rounded-2xl border border-border bg-background/90 transition-colors group-hover:border-border-strong">
+					<span className="grid size-12 place-items-center rounded-xl transition-colors group-hover:bg-surface-hover">
 						<Icon name={icon} className="size-6" />
 					</span>
 					<span className="sr-only">{t(label)}</span>
 					{pathname === href ? (
-						<span className="absolute bottom-0 size-1.5 rounded-full bg-brand-bright" />
+						<span className="absolute bottom-0 h-0.5 w-5 rounded-full bg-brand-light" />
 					) : null}
 				</Link>
 			))}
@@ -109,18 +116,18 @@ export function MobileNav() {
 				aria-expanded={exploreOpen}
 				aria-controls="mobile-explore-menu"
 				className={clsx(
-					"group relative mx-auto flex size-14 items-start justify-center",
-					"text-text-muted",
-					"transition-[color,transform] duration-200 hover:text-text-primary active:scale-95",
-					(exploreActive || exploreOpen) && "text-brand-light",
+					'group relative mx-auto flex size-14 items-start justify-center',
+					'text-text-muted',
+					'transition-[color,translate,scale] duration-200 hover:text-text-primary motion-safe:active:scale-95',
+					(exploreActive || exploreOpen) && 'text-brand-light!'
 				)}
 			>
-				<span className="grid size-12 place-items-center rounded-2xl border border-border bg-background/90 transition-colors group-hover:border-border-strong">
+				<span className="grid size-12 place-items-center rounded-xl transition-colors group-hover:bg-surface-hover">
 					<Icon name="compass" className="size-6" />
 				</span>
 				<span className="sr-only">{t(translation.Navigation.Explore)}</span>
 				{exploreActive || exploreOpen ? (
-					<span className="absolute bottom-0 size-1.5 rounded-full bg-brand-bright" />
+					<span className="absolute bottom-0 h-0.5 w-5 rounded-full bg-brand-light" />
 				) : null}
 			</button>
 
@@ -128,9 +135,9 @@ export function MobileNav() {
 				<div
 					id="mobile-explore-menu"
 					className={clsx(
-						"absolute bottom-[calc(100%+.75rem)] left-1/2 w-[min(24rem,calc(100vw-1.5rem))] -translate-x-1/2 overflow-hidden rounded-2xl shadow-2xl",
-						"bg-background-secondary/95 shadow-black/50 backdrop-blur-xl",
-						"border border-border-strong",
+						'enter-panel absolute max-h-[calc(100dvh-7rem)] bottom-[calc(100%+.75rem)] left-1/2 w-[min(24rem,calc(100vw-1.5rem))] -translate-x-1/2 overflow-y-auto rounded-2xl shadow-2xl',
+						'bg-background-secondary shadow-black/50',
+						'border border-border-strong'
 					)}
 					aria-label={t(translation.Navigation.Explore)}
 				>
@@ -150,11 +157,11 @@ export function MobileNav() {
 									href={href}
 									onClick={() => setExploreOpen(false)}
 									className={clsx(
-										"flex h-20 min-w-0 flex-col items-center justify-center gap-2 rounded-lg px-2",
-										"border border-border",
-										"text-xs text-text-secondary",
-										"transition-colors duration-200 active:bg-surface",
-										isActive(href) && "bg-surface text-brand-light",
+										'flex h-20 min-w-0 flex-col items-center justify-center gap-2 rounded-lg px-2',
+										'border border-border',
+										'text-xs text-text-secondary',
+										'transition-colors duration-200 active:bg-surface',
+										isActive(href) && 'bg-surface text-brand-light!'
 									)}
 								>
 									<Icon name={icon} className="size-5 shrink-0" />
@@ -170,16 +177,18 @@ export function MobileNav() {
 							href={discoverLink[1]}
 							onClick={() => setExploreOpen(false)}
 							className={clsx(
-								"mt-2 flex h-14 items-center gap-3 rounded-lg px-3",
-								"border border-border",
-								"text-sm text-text-secondary",
-								"transition-colors duration-200 active:bg-surface",
-								isActive(discoverLink[1]) && "bg-surface text-brand-light",
+								'mt-2 flex h-14 items-center gap-3 rounded-lg px-3',
+								'border border-border',
+								'text-sm text-text-secondary',
+								'transition-colors duration-200 active:bg-surface',
+								isActive(discoverLink[1]) && 'bg-surface text-brand-light!'
 							)}
 						>
 							<Icon name={discoverLink[2]} className="size-4.5 shrink-0" />
 							<span>
-								<strong className="block font-medium text-text-primary">{t(discoverLink[0])}</strong>
+								<strong className="block font-medium text-text-primary">
+									{t(discoverLink[0])}
+								</strong>
 								<span className="mt-0.5 block text-xs text-text-muted">
 									{t(translation.Navigation.DiscoverHint)}
 								</span>
@@ -196,11 +205,11 @@ export function MobileNav() {
 									href={href}
 									onClick={() => setExploreOpen(false)}
 									className={clsx(
-										"flex h-14 items-center gap-3 rounded-lg px-3",
-										"border border-border",
-										"text-sm text-text-secondary",
-										"transition-colors duration-200 active:bg-surface",
-										pathname === href && "bg-surface text-brand-light",
+										'flex h-14 items-center gap-3 rounded-lg px-3',
+										'border border-border',
+										'text-sm text-text-secondary',
+										'transition-colors duration-200 active:bg-surface',
+										pathname === href && 'bg-surface text-brand-light!'
 									)}
 								>
 									<Icon name={icon} className="size-4.5 shrink-0" />
@@ -218,18 +227,18 @@ export function MobileNav() {
 					href={href}
 					onClick={() => setExploreOpen(false)}
 					className={clsx(
-						"group relative mx-auto flex size-14 items-start justify-center",
-						"text-text-muted",
-						"transition-[color,transform] duration-200 hover:text-text-primary active:scale-95",
-						(pathname === href || pathname.startsWith(`${href}/`)) && "text-brand-light",
+						'group relative mx-auto flex size-14 items-start justify-center',
+						'text-text-muted',
+						'transition-[color,translate,scale] duration-200 hover:text-text-primary motion-safe:active:scale-95',
+						(pathname === href || pathname.startsWith(`${href}/`)) && 'text-brand-light!'
 					)}
 				>
-					<span className="grid size-12 place-items-center rounded-2xl border border-border bg-background/90 transition-colors group-hover:border-border-strong">
+					<span className="grid size-12 place-items-center rounded-xl transition-colors group-hover:bg-surface-hover">
 						<Icon name={icon} className="size-6" />
 					</span>
 					<span className="sr-only">{t(label)}</span>
 					{pathname === href || pathname.startsWith(`${href}/`) ? (
-						<span className="absolute bottom-0 size-1.5 rounded-full bg-brand-bright" />
+						<span className="absolute bottom-0 h-0.5 w-5 rounded-full bg-brand-light" />
 					) : null}
 				</Link>
 			))}

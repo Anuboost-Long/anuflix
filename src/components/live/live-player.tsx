@@ -1,10 +1,14 @@
-"use client";
+'use client';
 
-import { translation } from "@/constants/translation";
-import type { LiveStream } from "@/lib/live/types";
-import clsx from "clsx";
-import { useState } from "react";
-import { useTranslation } from "react-i18next";
+import clsx from 'clsx';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import { translation } from '@/constants/translation';
+import type { LiveStream } from '@/lib/live/types';
+
+const frame =
+	'aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-black shadow-[0_28px_80px_rgba(0,0,0,.45)]';
 
 export function LivePlayer({ title, streams }: Readonly<{ title: string; streams: LiveStream[] }>) {
 	const { t } = useTranslation();
@@ -13,7 +17,7 @@ export function LivePlayer({ title, streams }: Readonly<{ title: string; streams
 
 	if (!stream) {
 		return (
-			<div className="grid aspect-video place-items-center bg-black px-6 text-center">
+			<div className={clsx(frame, 'grid place-items-center px-6 text-center')}>
 				<div>
 					<h2 className="text-xl font-bold text-text-primary">
 						{t(translation.LivePage.UnavailableTitle)}
@@ -28,7 +32,7 @@ export function LivePlayer({ title, streams }: Readonly<{ title: string; streams
 
 	return (
 		<>
-			<div className="aspect-video w-full overflow-hidden bg-black shadow-[0_28px_80px_rgba(0,0,0,.65)]">
+			<div className={frame}>
 				<iframe
 					src={stream.embedUrl}
 					title={t(translation.LivePage.WatchLive, { title })}
@@ -38,23 +42,26 @@ export function LivePlayer({ title, streams }: Readonly<{ title: string; streams
 					className="size-full border-0"
 				/>
 			</div>
-			<div className="mt-5 flex flex-wrap gap-2" aria-label={t(translation.LivePage.AvailableSources)}>
+			<div
+				className="mt-5 flex flex-wrap gap-2"
+				aria-label={t(translation.LivePage.AvailableSources)}
+			>
 				{streams.map((item) => (
 					<button
 						key={`${item.source}-${item.streamNo}-${item.embedUrl}`}
 						type="button"
 						onClick={() => setSelected(item.embedUrl)}
 						className={clsx(
-							"inline-flex h-10 items-center gap-2 rounded-lg border px-3.5 text-xs font-semibold transition-colors",
+							'inline-flex h-11 items-center gap-2 rounded-lg border px-3.5 text-xs font-semibold transition-colors',
 							item.embedUrl === stream.embedUrl
-								? "border-brand-primary bg-brand-primary text-white"
-								: "border-border bg-surface text-text-secondary hover:border-border-strong hover:bg-surface-hover hover:text-white",
+								? 'border-brand-primary bg-brand-primary text-white'
+								: 'border-border bg-surface text-text-secondary hover:border-border-strong hover:bg-surface-hover hover:text-white'
 						)}
 					>
 						{item.source} {item.streamNo}
 						<span className="font-normal opacity-70">
 							{item.language}
-							{item.hd ? " · HD" : ""}
+							{item.hd ? ' · HD' : ''}
 						</span>
 					</button>
 				))}

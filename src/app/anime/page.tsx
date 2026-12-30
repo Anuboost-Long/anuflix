@@ -1,18 +1,19 @@
-import { Hero } from "@/components/hero/hero";
-import { MediaRow } from "@/components/media/media-row";
-import { TopTenRow } from "@/components/media/top-ten-row";
-import { translation } from "@/constants/translation";
-import { getServerTranslation } from "@/i18n/server";
-import { getAnimeContent } from "@/lib/tmdb/queries";
-import clsx from "clsx";
+import clsx from 'clsx';
 
-export const dynamic = "force-dynamic";
+import { Hero } from '@/components/hero/hero';
+import { MediaRow } from '@/components/media/media-row';
+import { TopTenRow } from '@/components/media/top-ten-row';
+import { translation } from '@/constants/translation';
+import { getServerTranslation } from '@/i18n/server';
+import { getAnimeContent } from '@/lib/tmdb/queries';
+
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata() {
 	const t = await getServerTranslation();
 	return {
 		title: t(translation.Metadata.AnimeTitle),
-		description: t(translation.Metadata.AnimeDescription),
+		description: t(translation.Metadata.AnimeDescription)
 	};
 }
 
@@ -26,7 +27,7 @@ export default async function AnimePage() {
 	return (
 		<>
 			<Hero items={featured} eyebrow={t(translation.AnimePage.Spotlight)} />
-			<div className={clsx("space-y-14 pb-16")}>
+			<div className={clsx('space-y-9 sm:space-y-12 pb-16')}>
 				<TopTenRow items={anime.seasonal} />
 				<MediaRow
 					title={t(translation.AnimePage.PopularSeries)}

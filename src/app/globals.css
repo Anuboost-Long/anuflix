@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme inline {
 	--color-background: #050914;
@@ -11,6 +11,9 @@
 	--color-brand-electric: #1d8fff;
 	--color-brand-cyan: #22d3ee;
 	--color-brand-light: #60a5fa;
+	--color-icon-mid: color-mix(in srgb, currentColor 60%, #1d4ed8);
+	--color-icon-shade: color-mix(in srgb, currentColor 24%, #1d4ed8);
+	--color-icon-deep: color-mix(in srgb, currentColor 8%, #1e3a8a);
 	--color-text-primary: #f8fafc;
 	--color-text-secondary: #b6c2d2;
 	--color-text-muted: #718096;
@@ -39,6 +42,7 @@
 		background: #050914;
 		color-scheme: dark;
 		scroll-behavior: smooth;
+		scroll-padding-block: 5.5rem;
 	}
 
 	body {
@@ -50,6 +54,11 @@
 		font-family: var(--font-geist), sans-serif;
 	}
 
+	h1,
+	h2,
+	h3 {
+		overflow-wrap: anywhere;
+	}
 	button,
 	input,
 	select {
@@ -61,7 +70,8 @@
 			background-color 180ms ease,
 			border-color 180ms ease,
 			opacity 180ms ease,
-			transform 180ms ease;
+			scale 150ms ease,
+			translate 150ms ease;
 	}
 	button:not(:disabled) {
 		cursor: pointer;
@@ -95,12 +105,60 @@
 	}
 }
 
+@layer components {
+	.page-eyebrow {
+		@apply text-[11px] font-semibold tracking-[.15em] text-brand-light uppercase;
+	}
+
+	.page-title {
+		@apply mt-2 text-4xl font-extrabold tracking-tight text-balance text-text-primary sm:text-5xl lg:text-6xl;
+	}
+
+	.empty-state {
+		@apply border-y border-border px-4 py-14 text-center sm:py-20;
+	}
+}
+
+@keyframes surface-enter {
+	from {
+		opacity: 0.55;
+		transform: translateY(6px);
+	}
+}
+
+@keyframes item-enter {
+	from {
+		opacity: 0.65;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.enter-panel,
+	.page-title,
+	.empty-state,
+	#media-title {
+		animation: surface-enter 220ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.enter-item {
+		animation: item-enter 180ms ease-out;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
+	::view-transition-old(*),
+	::view-transition-new(*),
+	::view-transition-group(*),
+	::view-transition-image-pair(*) {
+		animation: none !important;
+	}
+
 	*,
 	*::before,
 	*::after {
 		scroll-behavior: auto !important;
-		transition-duration: 0.01ms !important;
+		transition: none !important;
+		animation-delay: 0s !important;
 		animation-duration: 0.01ms !important;
 		animation-iteration-count: 1 !important;
 	}

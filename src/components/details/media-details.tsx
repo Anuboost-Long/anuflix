@@ -1,21 +1,23 @@
-import { EpisodeBrowser } from "@/components/details/episode-browser";
-import { MediaRow } from "@/components/media/media-row";
-import { WatchlistButton } from "@/components/media/watchlist-button";
-import { Icon } from "@/components/shared/icon";
-import { translation } from "@/constants/translation";
-import { getServerTranslation } from "@/i18n/server";
-import { watchPath } from "@/lib/playback/routes";
-import { tmdbImage } from "@/lib/tmdb/images";
-import type { MediaItem, TmdbDetails, TmdbEpisodePage } from "@/lib/tmdb/types";
-import clsx from "clsx";
-import Image from "next/image";
-import Link from "next/link";
+import clsx from 'clsx';
+import Image from 'next/image';
+import Link from 'next/link';
+
+import { AnimeEpisodes } from '@/components/details/anime-episodes';
+import { EpisodeBrowser } from '@/components/details/episode-browser';
+import { MediaRow } from '@/components/media/media-row';
+import { WatchlistButton } from '@/components/media/watchlist-button';
+import { Icon } from '@/components/shared/icon';
+import { translation } from '@/constants/translation';
+import { getServerTranslation } from '@/i18n/server';
+import { watchPath } from '@/lib/playback/routes';
+import { tmdbImage } from '@/lib/tmdb/images';
+import type { MediaItem, TmdbDetails, TmdbEpisodePage } from '@/lib/tmdb/types';
 
 export async function MediaDetails({
 	media,
 	details,
 	recommendations,
-	episodePage,
+	episodePage
 }: Readonly<{
 	media: MediaItem;
 	details: TmdbDetails;
@@ -30,7 +32,10 @@ export async function MediaDetails({
 
 	return (
 		<>
-			<section className="relative min-h-[76vh] overflow-hidden" aria-labelledby="media-title">
+			<section
+				className="relative min-h-[68svh] sm:min-h-[74svh] overflow-hidden"
+				aria-labelledby="media-title"
+			>
 				{backdrop && (
 					<Image
 						src={backdrop}
@@ -43,14 +48,14 @@ export async function MediaDetails({
 				)}
 				<div
 					className={clsx(
-						"absolute inset-0",
-						"bg-[linear-gradient(to_right,rgba(5,9,20,.98)_0%,rgba(5,9,20,.76)_42%,rgba(5,9,20,.2)_75%),linear-gradient(to_bottom,rgba(5,9,20,.2)_20%,#050914_100%)]",
+						'absolute inset-0',
+						'bg-[linear-gradient(to_right,rgba(5,9,20,.98)_0%,rgba(5,9,20,.76)_42%,rgba(5,9,20,.2)_75%),linear-gradient(to_bottom,rgba(5,9,20,.2)_20%,#050914_100%)]'
 					)}
 				/>
 				<div
 					className={clsx(
-						"relative flex min-h-[76vh] max-w-3xl flex-col justify-end",
-						"px-[clamp(1.25rem,4vw,4.5rem)] pb-16 pt-48 md:pb-24",
+						'relative flex min-h-[68svh] sm:min-h-[74svh] max-w-3xl flex-col justify-end',
+						'px-[clamp(1.25rem,4vw,4.5rem)] pb-10 pt-48 md:pb-16'
 					)}
 				>
 					{details.tagline && (
@@ -60,7 +65,7 @@ export async function MediaDetails({
 					)}
 					<h1
 						id="media-title"
-						className="text-4xl leading-[.95] font-black tracking-[-.045em] text-text-primary sm:text-6xl lg:text-7xl"
+						className="text-4xl leading-[1.04] font-extrabold tracking-[-.04em] text-balance text-text-primary sm:text-6xl lg:text-7xl"
 					>
 						{media.title}
 					</h1>
@@ -76,16 +81,16 @@ export async function MediaDetails({
 							HD
 						</span>
 					</div>
-					<p className="mt-5 line-clamp-3 max-w-2xl text-base leading-7 text-text-secondary sm:text-lg">
+					<p className="mt-5 line-clamp-3 max-w-xl text-sm leading-6 text-text-secondary sm:text-base sm:leading-7">
 						{media.overview}
 					</p>
-					<div className="mt-8 flex flex-wrap items-center gap-3">
+					<div className="mt-6 flex flex-wrap items-center gap-3">
 						<Link
 							href={playHref}
 							className={clsx(
-								"inline-flex h-12 items-center gap-2 rounded-lg bg-brand-primary px-6",
-								"text-sm font-semibold text-text-primary shadow-[0_0_28px_rgba(37,99,235,.25)]",
-								"transition-colors hover:bg-brand-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-light",
+								'inline-flex h-12 items-center gap-2 rounded-lg bg-brand-primary px-6',
+								'text-sm font-semibold text-text-primary shadow-[0_0_28px_rgba(37,99,235,.25)]',
+								'transition-colors hover:bg-brand-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-light'
 							)}
 						>
 							<Icon name="play" className="size-5" /> {t(translation.Common.PlayNow)}
@@ -95,7 +100,7 @@ export async function MediaDetails({
 				</div>
 			</section>
 
-			<div className="space-y-16 px-[clamp(1.25rem,4vw,4.5rem)] pb-16">
+			<div className="space-y-10 sm:space-y-14 px-[clamp(1.25rem,4vw,4.5rem)] pb-16">
 				{details.genres && (
 					<div className="flex flex-wrap gap-2">
 						{details.genres.map((genre) => (
@@ -109,7 +114,11 @@ export async function MediaDetails({
 					</div>
 				)}
 
-				{media.mediaType === "tv" && details.seasons && episodePage ? (
+				{media.animeFormat === 'series' && (
+					<AnimeEpisodes mediaId={media.id} total={details.number_of_episodes} />
+				)}
+
+				{media.mediaType === 'tv' && details.seasons && episodePage ? (
 					<EpisodeBrowser
 						mediaId={media.id}
 						seasons={details.seasons.filter(({ season_number }) => season_number > 0)}
@@ -122,10 +131,13 @@ export async function MediaDetails({
 						<span className="text-[11px] font-semibold tracking-[.16em] text-brand-light uppercase">
 							{t(translation.Details.PeopleBehindIt)}
 						</span>
-						<h2 id="cast-title" className="mt-1 text-2xl font-bold tracking-tight text-text-primary">
+						<h2
+							id="cast-title"
+							className="mt-1 text-2xl font-bold tracking-tight text-text-primary"
+						>
 							{t(translation.Details.Cast)}
 						</h2>
-						<div className="mt-6 flex gap-5 overflow-x-auto pb-3">
+						<div className="mt-5 flex gap-4 overflow-x-auto pb-3">
 							{cast.map((person) => {
 								const profile = tmdbImage.profile(person.profile_path ?? undefined);
 								return (
@@ -140,7 +152,9 @@ export async function MediaDetails({
 											)}
 										</span>
 										<strong className="mt-2 block text-xs text-text-primary">{person.name}</strong>
-										<span className="mt-1 block text-[11px] text-text-muted">{person.character}</span>
+										<span className="mt-1 block text-[11px] text-text-muted">
+											{person.character}
+										</span>
 									</article>
 								);
 							})}

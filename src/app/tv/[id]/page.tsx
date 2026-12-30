@@ -1,20 +1,22 @@
-import { MediaDetails } from "@/components/details/media-details";
-import { BackButton } from "@/components/navigation/back-button";
-import { translation } from "@/constants/translation";
-import { getServerTranslation } from "@/i18n/server";
-import { getEpisodePage, getMediaDetails } from "@/lib/tmdb/queries";
-import clsx from "clsx";
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import clsx from 'clsx';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 
-export const dynamic = "force-dynamic";
+import { MediaDetails } from '@/components/details/media-details';
+import { BackButton } from '@/components/navigation/back-button';
+import { translation } from '@/constants/translation';
+import { getServerTranslation } from '@/i18n/server';
+import { handleTmdbPageError } from '@/lib/tmdb/page-error';
+import { getEpisodePage, getMediaDetails } from '@/lib/tmdb/queries';
+
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
-	params,
+	params
 }: Readonly<{ params: Promise<{ id: string }> }>): Promise<Metadata> {
 	try {
-		const { media } = await getMediaDetails("tv", Number((await params).id));
-		return media ? { title: `${media.title} — Anuflix`, description: media.overview } : {};
+		const { media } = await getMediaDetails('tv', Number((await params).id));
+		return media ? { title: `${media.title}`, description: media.overview } : {};
 	} catch {
 		return {};
 	}
@@ -22,7 +24,7 @@ export async function generateMetadata({
 
 export default async function TvDetailsPage({
 	params,
-	searchParams,
+	searchParams
 }: Readonly<{
 	params: Promise<{ id: string }>;
 	searchParams: Promise<{ season?: string; page?: string }>;
@@ -30,11 +32,13 @@ export default async function TvDetailsPage({
 	const id = Number((await params).id);
 	const t = await getServerTranslation();
 	if (!Number.isInteger(id)) notFound();
-	const { media, raw, recommendations } = await getMediaDetails("tv", id);
+	const { media, raw, recommendations } = await getMediaDetails('tv', id).catch(
+		handleTmdbPageError
+	);
 	if (!media) notFound();
 	const query = await searchParams;
 	const requestedSeason = Number(
-		query.season ?? raw.seasons?.find(({ season_number }) => season_number > 0)?.season_number ?? 1,
+		query.season ?? raw.seasons?.find(({ season_number }) => season_number > 0)?.season_number ?? 1
 	);
 	const seasons = raw.seasons?.filter(({ season_number }) => season_number > 0) ?? [];
 	const selectedSeason =
@@ -44,12 +48,12 @@ export default async function TvDetailsPage({
 				id,
 				season: selectedSeason.season_number,
 				page: Math.max(1, Number(query.page) || 1),
-				summary: selectedSeason,
-			})
+				summary: selectedSeason
+			}).catch(handleTmdbPageError)
 		: undefined;
 	return (
-		<div className={clsx("relative")}>
-			<div className={clsx("absolute top-24 left-[clamp(1.25rem,4vw,4.5rem)] z-30")}>
+		<div className={clsx('relative')}>
+			<div className={clsx('absolute top-24 left-[clamp(1.25rem,4vw,4.5rem)] z-30')}>
 				<BackButton fallbackHref="/tv" label={t(translation.Common.Back)} />
 			</div>
 			<MediaDetails
